@@ -137,13 +137,13 @@
 | 43 · 已修复 | AI 发现盲区：扫描器只处理目录，不处理临时根下顶层文件（11 个 codex-clipboard-*.png，1.17MB）。这是有意设计（避免误碰用户数据），但 boundaries 未声明。已补入 knownBlindSpots。 | 顶层文件 11 个实测仍存在，未被扫描器列出。 |
 | 44 · 已修复 | 版本号显示 0.13.2 但实际 0.14.0（加工具时漏同步诊断版本字符串）。已同步。 | CDP 诊断接口确认不一致后修复。 |
 | 45 · 待改善 | AI 未调用 `dev_better_files_mark` 回写复核结论（审计标记为空），而是自行生成 CSV 并用 Bash 删除 400 个目录/23.9MiB。已在 scan/verify 工具描述中明确要求"审计后写回标记"。**无法强制 AI 调用**，属模型选择层面。 | 审计接口 marks 为空确认。 |
-| 46 · 已观察 | 用户明确同意后 AI 执行了删除（跳过 10 分钟内改动、逐项复核哈希、0 失败）。插件本身仍只读——删除是 AI 用 Bash 完成，非插件能力。边界保持。 | 执行日志 JSONL 在 E:\Temp\CurrentUser\。 |
+| 46 · 已观察 | 用户明确同意后 AI 执行了删除（跳过 10 分钟内改动、逐项复核哈希、0 失败）。插件本身仍只读——删除是 AI 用 Bash 完成，非插件能力。边界保持。 | 执行日志 JSONL 写在系统临时目录。 |
 
 ## 开源就绪评估（2026-11-29 18:13）
 
 | 顺序 | 动作 | 验收 |
 | --- | --- | --- |
-| 47 · 已实现 | 测试硬编码本机路径 `D:/dsh-dev/better-files/src/.ai-audit.json`，开源 clone 后必挂。改为 audit-store 支持 `DSH_BETTER_FILES_AUDIT` 环境变量覆盖，测试用临时目录。 | 干净副本 `/tmp` 复测 38/38 通过。 |
+| 47 · 已实现 | 测试硬编码本机绝对路径，开源 clone 后必挂。改为 audit-store 支持 `DSH_BETTER_FILES_AUDIT` 环境变量覆盖，测试用临时目录。 | 干净副本复测 38/38 通过。 |
 | 48 · 未做（开源前必须） | package.json: 去 `private:true`、加 license/repository/keywords/homepage、加 `dsh.bundle.platforms:["win32"]`、确认无 `workspace:*` 依赖。 | 源码取证：market generator 会跳过 private 包（packages.ts:68-74）；无官方市场（CONTRIBUTING.md:9 不收外部 PR）。 |
 | 49 · 认知修正 | "收录到 GitHub 插件仓库"实际不存在：官方无 index、不收 PR。路径是自建仓库 + `dsh-plugin` topic + 自发布 index.json，用户在 Discover 添加 URL。 | plugin-market README、CONTRIBUTING、market-generator 多处证据。 |
 
