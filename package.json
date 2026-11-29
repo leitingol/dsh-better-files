@@ -1,0 +1,72 @@
+{
+  "name": "dsh-better-files",
+  "version": "0.15.0",
+  "description": "Browse session deliveries and manage Windows desktop temporary files inside DSH, with a read-only AI audit loop",
+  "license": "MIT",
+  "author": "leitingol",
+  "homepage": "https://github.com/leitingol/dsh-better-files#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/leitingol/dsh-better-files.git"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "file-manager",
+    "temporary-files",
+    "ai-audit",
+    "windows"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./src/host.js",
+  "exports": {
+    ".": "./src/host.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "src/host.js",
+    "src/temp-inventory.js",
+    "src/agent-temp-inventory.js",
+    "src/agent-summary.js",
+    "src/audit-store.js",
+    "src/tools.js",
+    "src/file-types.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "platforms": ["win32"]
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ],
+      "platform": "web"
+    }
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1"
+  }
+}
