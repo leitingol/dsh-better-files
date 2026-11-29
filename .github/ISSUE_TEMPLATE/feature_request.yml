@@ -1,0 +1,33 @@
+name: 功能建议
+description: 希望新增的功能、支持的智能体前缀、改进建议等
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 想解决什么问题
+      description: 说场景，不要只说功能名。例如"我每周要手动清理某类临时文件"
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你希望怎么做
+      description: 有具体想法就写，没有也可以留空
+    validations:
+      required: false
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 涉及范围
+      options:
+        - 临时文件扫描
+        - 其他智能体支持
+        - AI 工具
+        - 界面交互
+        - 其他
+    validations:
+      required: false

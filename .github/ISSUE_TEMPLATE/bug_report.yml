@@ -1,0 +1,79 @@
+name: 问题反馈
+description: 插件功能异常、扫描结果不对、界面报错等
+title: "[问题] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量填写以下信息，能帮我更快定位问题。
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 问题范围
+      description: 哪个功能出了问题
+      options:
+        - 产物页
+        - 临时文件页
+        - 其他智能体页
+        - AI 工具
+        - 安装/加载
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 描述你看到的现象
+      placeholder: 例如：点击「其他智能体」页后一直显示"读取中"，没有数据
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望的行为
+      placeholder: 例如：应该显示扫描出的目录列表
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 按步骤操作，方便我重现问题
+      placeholder: |
+        1. 打开 DSH
+        2. 点击左侧「文件管理」
+        3. 切换到「其他智能体」页
+        4. 看到一直加载
+    validations:
+      required: false
+
+  - type: input
+    id: dsh-version
+    attributes:
+      label: DSH 版本
+      placeholder: 例如 0.2.2-rc.3
+    validations:
+      required: false
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: 插件版本
+      placeholder: 例如 0.15.1
+    validations:
+      required: false
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: 诊断信息（可选）
+      description: 如果方便，请附上 api/better-files/diagnostics 的返回内容
+      render: json
+    validations:
+      required: false

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 官方 DSH 反馈
+    url: https://github.com/deepseek-ai/deepseek-harness/discussions
+    about: DSH 本身（非本插件）的问题，请到官方 Discussions
