@@ -45,10 +45,14 @@ DSH 桌面文件管理插件。产物页按会话展示交付记录，支持类�
 
 ## 供 DSH AI 调用的工具
 
-插件向 DSH 的工具注册表贡献两个**只读**工具，AI 可在会话中直接调用来辅助扫描和判断临时文件：
+插件向 DSH 的工具注册表贡献六个**只读**工具，AI 可在会话中直接调用来辅助扫描和判断临时文件：
 
-- `dev_better_files_scan`：扫描并返回分级摘要（空壳/内容重复/独立内容的数量、按智能体与用途分组、总占用）。
-- `dev_better_files_query`：按建议级别（empty/duplicate/unique）或智能体名查询具体目录清单，含路径、大小、文件数、修改时间、重复份数，返回条数受限。
+- `dev_better_files_scan`：扫描并返回分级摘要；`detail:true` 附文件级证据（路径/大小/内容 hash/修改时间）供独立核对。
+- `dev_better_files_query`：按建议级别（empty/duplicate/unique）或智能体名查询具体目录清单，含路径、大小、文件数、修改时间、重复份数。
+- `dev_better_files_boundaries`：声明扫描边界、收录前缀、数量上限与已知盲区（如 `dsh-*`、浏览器 profile、包缓存、顶层文件）。
+- `dev_better_files_verify`：按 id 或名称重新核验指定目录，确认先前结果是否过期。
+- `dev_better_files_marks`：读取已有复核标记，避免覆盖人工判断。
+- `dev_better_files_mark`：只写复核标记（可删/需确认/保留）到界面，绝不删除或移动文件。
 
 两个工具都不删除、不移动任何文件。工具定义用普通对象实现（不硬依赖 `@deepseek-ai/dsh-tools`），声明 `tools` 注入依赖，符合 DSH 的 ToolDefinition 契约（已用 DSH 自身的 `assertSupportedJsonSchema` 校验）。
 
@@ -63,5 +67,16 @@ DSH 桌面文件管理插件。产物页按会话展示交付记录，支持类�
 ## 与官方文件管理的关系
 
 官方 `ui-sidebar-files`（工作区目录树）与侧边栏插件各自的文件视图负责目录浏览，本插件负责交付产物与临时文件，三者定位不同、并存。目录树视图由侧边栏插件接管，本插件不做覆盖，也不与之冲突。通过左侧「文件管理」入口或开始页卡片进入本插件。
+
+## 反馈与支持
+
+遇到问题、有建议或想新增智能体的 scratch 前缀，欢迎反馈：
+
+- **GitHub Issues**：<https://github.com/leitingol/dsh-better-files/issues>
+- **插件界面**：面板右上角「反馈」按钮，直达新建 Issue 页面
+
+反馈时建议附上：DSH 版本、操作系统、复现步骤、期望行为。涉及扫描判断的反馈，最好同时提供 `api/better-files/diagnostics` 的输出，便于定位是 Host 版本还是扫描规则的问题。
+
+## 开发
 
 开发环境下可运行 npm run build 和 npm test。启明星源码环境可以设置 DSH_SOURCE_ROOT，直接使用现有的 esbuild。运行 npm pack 可生成本地安装包。

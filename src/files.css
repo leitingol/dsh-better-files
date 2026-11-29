@@ -48,6 +48,16 @@
   white-space: nowrap;
 }
 .bf-font-setting select { padding: 4px 6px; }
+.bf-header-end { display: flex; align-items: center; gap: 12px; margin-inline-start: auto; padding-block-end: 4px; }
+.bf-header-end .bf-font-setting { margin-inline-start: 0; padding-block-end: 0; }
+.bf-feedback-link {
+  color: var(--bf-muted);
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+  white-space: nowrap;
+  font-size: calc(var(--bf-font) * 1);
+}
+.bf-feedback-link:hover, .bf-feedback-link:focus-visible { color: inherit; border-bottom-style: solid; }
 
 .better-files button, .better-files select, .better-files input {
   font: inherit;

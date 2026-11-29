@@ -163,11 +163,15 @@ function FileManager({ files, useSessions }) {
       <h1>文件管理</h1>
       <nav aria-label="文件分类">{sections.map(([kind, label]) =>
         <button type="button" key={kind} aria-pressed={section === kind} onClick={() => { setSection(kind); showCrossSearch(false) }}>{label}</button>)}</nav>
-      <label className="bf-font-setting">字号
-        <select value={fontSize} onChange={event => updateFontSize(event.target.value)}>
-          {Object.entries(fontSizes).map(([size, label]) => <option key={size} value={size}>{label}</option>)}
-        </select>
-      </label>
+      <div className="bf-header-end">
+        <a className="bf-feedback-link" href="https://github.com/leitingol/dsh-better-files/issues/new" target="_blank" rel="noopener noreferrer"
+          title="报告问题或提出建议（在新窗口打开）">反馈</a>
+        <label className="bf-font-setting">字号
+          <select value={fontSize} onChange={event => updateFontSize(event.target.value)}>
+            {Object.entries(fontSizes).map(([size, label]) => <option key={size} value={size}>{label}</option>)}
+          </select>
+        </label>
+      </div>
     </header>
     {section === 'agents' ? <AgentPanel cache={agentCache} />
       : section === 'temporary' ? <Temporary cache={tempCache} />
